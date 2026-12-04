@@ -1,0 +1,30 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
+<title>しげっち 案2 期限アラート主役型</title><link rel="icon" href="../assets/fav32.png"><link rel="apple-touch-icon" href="../assets/fav180.png">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..900&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/base.css"><style>:root{--g:#1E7D3E;--y:#FFD02F;--o:#F0A31A;--ink:#2A1D11}
+
+:root{--bg:#FFFDF6}#nav{background:var(--ink);color:#BFB4A3}#nav [aria-current=page]{color:var(--y)}
+.hd{display:flex;justify-content:space-between;align-items:center;padding:16px 0 4px}.hd span{font-size:12px;font-weight:700}
+.top{margin-top:12px;background:var(--y);border:2px solid var(--ink);padding:18px 18px 16px;position:relative}
+.top p{margin:0;font-size:13px;font-weight:700}.top .d{display:flex;align-items:baseline;gap:6px;margin:4px 0}.top .d .big{font-size:76px;font-weight:900;line-height:.9}.top .d span{font-size:20px;font-weight:900}
+.top h2{font-size:20px;font-weight:900}.top .a{font-size:14px;margin-top:4px}.top .go{display:block;margin-top:14px;background:var(--ink);color:#fff;text-align:center;padding:12px;font-weight:700;text-decoration:none}
+.tl{margin-top:22px}.tl .r{display:grid;grid-template-columns:58px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #EADFC8}
+.tl .dd{font:900 15px Archivo;text-align:center;border:2px solid var(--ink);padding:5px 0}.tl .r.hot .dd{background:var(--o);border-color:var(--o);color:#fff}
+.tl b{font-size:15px;display:block}.tl small{font-size:12px;opacity:.7}.tl .num{font-size:17px;font-weight:800}
+.sum{margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:10px}.sum div{border:2px solid var(--ink);padding:12px}.sum p{margin:0;font-size:12px;font-weight:700}.sum .num{font-size:24px;font-weight:900}
+.sum .w{grid-column:1/3;display:flex;justify-content:space-between;align-items:center}
+.lose{font-size:14px;margin:10px 0 0;font-weight:700}.lose b{color:#C2410C}
+.sec .row{border-bottom:1px solid #EADFC8}.chip{border:2px solid var(--ink)}.chip.warn{background:var(--y)}.btn{background:var(--ink);color:#fff}
+</style></head><body><main id="main"></main>
+<script src="../shared/data.js"></script><script>
+const LOGO='<img class="logo" src="../assets/lockup.png" alt="しげっち">',n=D.n,P=D.P;
+const S={tot:D.total(),soon:D.soon(),done:D.tasks.filter(t=>t.done).length,got:D.tasks.filter(t=>t.done).reduce((s,t)=>s+t.g,0),on:D.jobs.filter(j=>j.on).length,ng:D.jobs.filter(j=>!j.ok)};
+S.in30=S.soon.filter(p=>D.days(p.exp)<=30);S.lose=S.in30.reduce((s,p)=>s+Math.round(p.expAmt*p.yen),0);
+function DASH(){const f=S.soon[0],dd=D.days(f.exp),fl=D.fill.find(x=>x.p===f.id);
+return `<div class="hd">${LOGO}<span>12/4 7:00 期限チェック済み</span></div>
+<div class="top"><p>いちばん近い失効</p><div class="d"><span>あと</span><b class="big num">${dd}</b><span>日</span></div><h2>${f.name} ${n(f.expAmt)}${f.unit}</h2><div class="a">${D.md(f.exp)}に消えます（${f.expNote}）</div>${fl?`<a class="go" href="#swap">使い道：${fl.how} →</a>`:''}</div>
+<p class="lose">30日以内に消えるのは合計 <b>¥${n(S.lose)}</b> 分</p>
+<section class="tl">${S.soon.slice(1).map(p=>{const d=D.days(p.exp);return `<div class="r${d<=30?' hot':''}"><span class="dd">D-${d}</span><div><b>${p.short} ${n(p.expAmt)}${p.unit}</b><small>${D.md(p.exp)}・${p.expNote}</small></div><span class="num">¥${n(Math.round(p.expAmt*p.yen))}</span></div>`}).join('')}</section>
+<div class="sum"><div><p>保有の合計</p><span class="num">¥${n(S.tot)}</span></div><div><p>今日の収穫</p><span class="num">${S.done}/${D.tasks.length}</span></div>
+<div class="w"><div><p>自動収穫</p><b>${S.on}本稼働・${S.ng.length}本が要確認</b></div><a href="#harvest" style="color:var(--ink);font-weight:700;font-size:13px">見る →</a></div></div>`}
+</script><script src="../shared/app.js"></script></body></html>

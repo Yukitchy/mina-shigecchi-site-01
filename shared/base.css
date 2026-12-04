@@ -1,0 +1,19 @@
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font:15px/1.6 "Noto Sans JP",sans-serif;font-feature-settings:"palt";color:var(--ink);background:var(--bg)}
+#main{max-width:440px;margin:0 auto;padding:0 18px calc(96px + env(safe-area-inset-bottom))}
+.num,.big{font-family:Archivo,"Noto Sans JP",sans-serif;font-variant-numeric:tabular-nums}
+h2,h3{margin:0}button{font:inherit;color:inherit;cursor:pointer}
+#nav{position:fixed;left:0;right:0;bottom:0;z-index:9;display:grid;grid-template-columns:repeat(5,1fr);max-width:440px;margin:0 auto;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+#nav button{display:flex;flex-direction:column;align-items:center;gap:3px;border:0;background:none;padding:6px 0;min-height:52px;font-size:12px;font-weight:700;letter-spacing:-.04em;white-space:nowrap}
+#nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ttl{font-size:24px;font-weight:900;padding:22px 0 2px}.lead{margin:0 0 6px;font-size:13px;opacity:.75}
+.sec{margin-top:22px}.sec h3{font-size:13px;font-weight:700;letter-spacing:.06em;margin-bottom:6px}
+.row{display:flex;align-items:center;gap:12px;padding:12px 0}.row .m{flex:1;min-width:0}.row .m b{display:block;font-size:15px}.row small{display:block;font-size:12px;opacity:.7}
+.row.log time{font:12px Archivo;opacity:.7;width:78px;flex:none}.row.log .st{font-size:13px}.row .num{font-size:20px;font-weight:800;text-align:right}.row .num small{display:inline;font-size:12px;margin-left:2px}
+.row.kv .k{width:88px;font-size:13px;opacity:.7;flex:none}.ng .st{color:#C2410C;font-weight:700}
+.chip{font-size:12px;font-weight:700;padding:3px 9px;white-space:nowrap}
+.btn{border:0;font-size:13px;font-weight:700;padding:9px 12px;white-space:nowrap}
+.tog{position:relative;width:48px;height:28px;flex:none}.tog input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer;z-index:1}
+.tog i{position:absolute;inset:0;border-radius:14px;background:#CFC8BA;transition:.2s}.tog i::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.2s}
+.tog input:checked+i{background:var(--g)}.tog input:checked+i::after{left:23px}
+.logo{display:block;height:34px;width:auto}

@@ -1,0 +1,25 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
+<title>しげっち 案5 ミニマル・数字だけ型</title><link rel="icon" href="../assets/fav32.png"><link rel="apple-touch-icon" href="../assets/fav180.png">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..900&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/base.css"><style>:root{--g:#1E7D3E;--y:#FFD02F;--o:#F0A31A;--ink:#2A1D11}
+
+:root{--bg:#FFFFFF}#nav{background:rgba(255,255,255,.96);border-top:1px solid #E5E1DA;color:#9A9286}#nav [aria-current=page]{color:var(--ink)}#nav svg{stroke-width:1.5}#nav [aria-current=page] svg{stroke:var(--g);stroke-width:2}
+.hd{padding:18px 0 0}.hd .logo{height:26px}
+.tot{padding:44px 0 36px}.tot p{margin:0;font-size:12px;color:#8A8276;letter-spacing:.08em}.tot .big{font-size:56px;font-weight:300;letter-spacing:-.03em;line-height:1.1;margin-top:6px}.tot .big small{font-size:24px;color:#8A8276;margin-right:4px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ink);border-bottom:1px solid #E5E1DA}.three div{padding:14px 0}.three p{margin:0;font-size:12px;color:#8A8276}.three .num{font-size:24px;font-weight:500}.three .num small{font-size:12px;color:#8A8276;margin-left:2px}
+.lb{font-size:12px;color:#8A8276;letter-spacing:.08em;margin:30px 0 4px}
+.ls .r{display:flex;justify-content:space-between;align-items:baseline;padding:11px 0;border-bottom:1px solid #EFEBE5;font-size:14px}.ls .num{font-size:16px;font-weight:500}.ls .r small{font-size:12px;color:#8A8276;margin-left:8px}
+.ls .r .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--o);margin-right:8px;vertical-align:1px}
+.ttl{font-weight:500}.sec h3{font-weight:500;color:#8A8276;font-size:12px}.sec .row{border-bottom:1px solid #EFEBE5}.chip{color:var(--ink);border:1px solid var(--ink)}.chip.warn{color:#B45309;border-color:#B45309}.btn{background:none;border:1px solid var(--ink)}.row .num{font-weight:500}
+</style></head><body><main id="main"></main>
+<script src="../shared/data.js"></script><script>
+const LOGO='<img class="logo" src="../assets/lockup.png" alt="しげっち">',n=D.n,P=D.P;
+const S={tot:D.total(),soon:D.soon(),done:D.tasks.filter(t=>t.done).length,got:D.tasks.filter(t=>t.done).reduce((s,t)=>s+t.g,0),on:D.jobs.filter(j=>j.on).length,ng:D.jobs.filter(j=>!j.ok)};
+S.in30=S.soon.filter(p=>D.days(p.exp)<=30);S.lose=S.in30.reduce((s,p)=>s+Math.round(p.expAmt*p.yen),0);
+function DASH(){return `<div class="hd">${LOGO}</div>
+<div class="tot"><p>保有ポイント 円換算</p><div class="big num"><small>¥</small>${n(S.tot)}</div></div>
+<div class="three"><div><p>30日以内に失効</p><span class="num">¥${n(S.lose)}</span></div><div><p>今日の収穫</p><span class="num">${S.done}<small>/ ${D.tasks.length}</small></span></div><div><p>自動収穫</p><span class="num">${S.on}<small>/ ${D.jobs.length}</small></span></div></div>
+<div class="lb">期限が近い順</div><div class="ls">${S.in30.map(p=>`<div class="r"><span><i class="dot"></i>${p.short}<small>${D.md(p.exp)}</small></span><span class="num">${n(p.expAmt)}<small>${p.unit}</small></span></div>`).join('')}</div>
+<div class="lb">残高</div><div class="ls">${[...D.pts].sort((a,b)=>D.yenOf(b)-D.yenOf(a)).map(p=>`<div class="r"><span>${p.short}</span><span class="num">${n(p.bal)}<small>${p.unit}</small></span></div>`).join('')}</div>
+<div class="lb">今日</div><div class="ls">${D.tasks.map(t=>`<div class="r" style="${t.done?'color:#B5AEA3':''}"><span>${t.t}</span><span class="num">${t.done?'済':'—'}</span></div>`).join('')}</div>`}
+</script><script src="../shared/app.js"></script></body></html>
