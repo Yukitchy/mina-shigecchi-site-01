@@ -4,3 +4,18 @@
   - ロゴは ~/mina-shigecchi-logo-01/seihon の透過正本（shigecchi-lockup-t.png / shigecchi-icon-t.png）を `app/img/` に複製
   - 実測: `python3 -m http.server 8795` → `node tools/check-app.js`（390/360/1280幅・全タブ・？ポップアップ）。撮影は shots/app/
 - 5案ボード（選定用・残置）: index.html と 1〜5/（tools/mk.py で生成、共通 shared/、実測 tools/check.js、ボード tools/board.py）
+
+## サービスロゴ（2026-12-04 追加）
+カード右上に正方形30px（374px以下は22px）。画像は `app/img/svc-<id>-20261204.png`（96px）、参照は data.json の `pts[].logo`。
+公式サイトの横長ロゴは、カードを大きくせずに置くと読めない大きさになるため、全件を正方形の公式マークにそろえた。
+
+| サービス | 使った素材 | 取得元 |
+|---|---|---|
+| 楽天ポイント | 公式アプリ「楽天ポイントクラブ」アイコン | App Store id641501350（Rakuten Group） |
+| JRE POINT | 公式アプリ「JRE POINT」アイコン | App Store id1081293054（JR東日本） |
+| WAON POINT | 公式アプリ「WAONアプリ」アイコン | App Store id1471075782（イオンフィナンシャルサービス） |
+| ANAマイレージクラブ | 公式アプリ「ANAマイレージクラブ」アイコン | App Store id1091951820（ANA） |
+| ゆうゆうポイント | **専用ロゴなし**。ポイントが入っている「郵便局公式アプリ」のアイコン（〒マーク）で代替 | App Store id6450435935（日本郵便） |
+| メルペイ／メルカリポイント | 公式アプリ「メルカリ」アイコン | App Store id667861049（Mercari） |
+| リクルートポイント | 公式サイトのポイントマーク（透過）を白タイルに載せた | point.recruit.co.jp/img/icon/r_point_fabicon.ico |
+| PayPay銀行 | 公式アプリ「PayPay銀行」アイコン | App Store id935061691（PayPay銀行） |
