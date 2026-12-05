@@ -22,3 +22,7 @@
 
 ## カード配置5案（2026-12-05・≒円換算なし・選定待ち）
 https://yukitchy.github.io/mina-shigecchi-site-01/cards/ ・ 生成 `python3 tools/cards.py`（各案は app/ を `<base>` で読みカード部分だけ差し替え）・実測撮影 `node tools/cards-check.js`（:8795配信中）→ もう一度 cards.py で高さ表を入れる
+
+## PC表示の配置5案（2026-12-05・選定待ち）
+https://yukitchy.github.io/mina-shigecchi-site-01/pc/ ・ 生成 `python3 tools/pc.py`（各案は app/ を `<base>` で読み、`@media (min-width:1024px)` と `matchMedia` のときだけ V.dash・ナビを差し替える。390px幅は本番と画素一致を確認済み）
+1=多カラムグリッド / 2=サイドバー＋メイン / 3=失効ヒーロー / 4=表形式 / 5=ウィジェット分割。撮影は `python3 -m http.server 8796` を立てて headless Chrome 1440×900 → pc/shots/N.png（0=現行）、og.jpg は pc/index.html 上部 1200×630

@@ -1,0 +1,58 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
+<base href="../../app/"><title>案5 ウィジェット分割 | しげっち PC表示</title><meta name="theme-color" content="#F6F3EC"><link rel="icon" href="img/fav32.png">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..900&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css"><style>@media (min-width:1024px){
+#bar{display:block;position:sticky;top:0;z-index:9;background:#fff;border-bottom:2px solid var(--ink)}
+#bar .bi{display:flex;align-items:center;gap:28px;height:64px;margin:0 auto;padding:0 24px}
+#bar #nav{position:static;display:flex;grid-template-columns:none;gap:4px;max-width:none;margin:0;padding:0;border:0;border-radius:0;background:none}
+#bar #nav button{flex-direction:row;gap:8px;min-height:40px;padding:0 14px;font-size:14px;letter-spacing:0;border-radius:8px}
+#bar #nav svg{width:20px;height:20px}
+#bar .tot{margin-left:auto;text-align:right}#bar .tot p{margin:0;font-size:12px;font-weight:700}#bar .tot .num{font-size:22px;font-weight:900;color:var(--g);line-height:1.1}
+#bar .acts{display:flex;gap:8px;align-items:center}
+#main{max-width:1200px;margin:0 auto;padding:0 24px 56px}
+#main:not([data-t=dash]){display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:0 24px;align-content:start}
+#main:not([data-t=dash])>.ttl,#main:not([data-t=dash])>.lead{grid-column:1/-1}
+.lg{flex:none;border-radius:8px;box-shadow:0 0 0 1px rgba(42,29,17,.14);background:#fff}
+.tl{display:block;background:var(--ink);color:#fff;border-radius:12px;padding:14px 16px;text-decoration:none}.tl p{margin:0;font-size:12px;opacity:.8}.tl b{display:block;font:800 24px/1.3 Archivo,sans-serif}
+.tl .pg{height:6px;background:#4A3B2C;border-radius:3px;margin-top:6px}.tl .pg i{display:block;height:100%;background:var(--y);border-radius:3px}.tl .warn{color:var(--y);opacity:1}
+.pc4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.pc3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.cd{min-height:136px}.pcs .gh{margin-top:0}
+#bar .bi{max-width:1360px}#main{max-width:1360px}
+.bt{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;margin-top:20px}
+.wd{background:#fff;border:2px solid var(--ink);border-radius:14px;padding:14px 16px 8px;min-width:0}
+.wd .wh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:10px;font-size:13px;font-weight:900}.wd .wh span{font-weight:500;font-size:12px}.wd .wh a{color:var(--g);font-weight:700;text-decoration:none}
+.mg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding-bottom:6px}
+.mc{display:block;text-align:left;border:2px solid var(--ink);border-radius:10px;padding:8px 10px 9px;background:#fff;min-width:0}.mc.hot{background:var(--y)}
+.mc .t{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;line-height:1.2}.mc .t span{min-width:0}
+.mc .num{font-size:20px;font-weight:900;line-height:1.15;margin-top:5px;white-space:nowrap}.mc .num small{font-size:12px;margin-left:2px}
+.mc .x{font-size:12px;font-weight:700;margin-top:3px;line-height:1.35}.mc .x span{display:block}.mc.hot .x b{background:var(--ink);color:var(--y);padding:0 5px;border-radius:4px}.mc.calm .x{opacity:.6}
+.wr{display:flex;align-items:center;gap:12px;padding:8px 0;border-top:1px solid #E3DCCD}.wr:first-of-type{border-top:0}
+.wr .m{flex:1;min-width:0}.wr .m b{display:block;font-size:13px;line-height:1.4}.wr .m small{display:block;font-size:12px;opacity:.7;line-height:1.4}.wr .num{font-size:16px;font-weight:800;white-space:nowrap}.wr .num small{font-size:12px;margin-left:2px}
+.wr .ng{color:var(--ng);font-weight:700;opacity:1}.wr.off{opacity:.55}
+}</style></head><body>
+<main id="main"></main><nav id="nav" aria-label="メニュー"></nav><dialog id="about" aria-labelledby="ab-h"></dialog>
+<script src="app.js"></script><script>
+const pcDash=()=>{const s=pcSum(),stp=o=>o.st;return `<div class="bt">
+<section class="wd"><div class="wh">サービス ${D.pts.length}件<span>期限が近い順</span></div><div class="mg">${pcSort().map(p=>{const d=days(p.exp),hot=d!==null&&d<=30;
+return `<button class="mc${hot?' hot':d===null?' calm':''}" data-pt="${p.id}" aria-haspopup="dialog"><div class="t">${pcLg(p,22)}<span>${esc(p.short)}</span></div><div class="num">${n(p.bal)}<small>${esc(p.unit)}</small></div><div class="x">${hot?`<b>あと${d}日</b><span>${n(p.expAmt)}${esc(p.unit)}失効</span>`:d===null?'期限なし':md(p.exp)+'まで'}</div></button>`}).join('')}</div></section>
+<section class="wd"><div class="wh">失効分の充当提案<span><a href="#swap" data-go="swap">交換へ</a></span></div>${D.fill.map(f=>`<div class="wr"><div class="m"><b>${esc(P(f.p).short)} ${n(f.amt)}${esc(P(f.p).unit)}</b><small>${esc(f.how)}</small></div><span class="chip warn">${esc(f.by)}まで</span></div>`).join('')}</section>
+<section class="wd"><div class="wh">自動収穫 ${s.on}/${D.jobs.length}本<span>今日の収穫 ${s.done}/${D.tasks.length}・<a href="#harvest" data-go="harvest">収穫へ</a></span></div>${D.jobs.map(j=>`<div class="wr${j.on?'':' off'}"><div class="m"><b>${esc(j.name)}</b><small>${esc(j.at)}・前回 ${esc(j.last)}・<span class="${j.ok?'':'ng'}">${esc(j.got)}</span></small></div>${!j.on?'<span class="chip">お休み</span>':j.ok?'':'<span class="chip warn">要確認</span>'}</div>`).join('')}</section>
+<section class="wd"><div class="wh">申し込み状況<span>特典 ${n(D.offers.reduce((a,o)=>a+o.bonus,0))}pt・<a href="#apply" data-go="apply">申し込みへ</a></span></div>${D.offers.map(o=>`<div class="wr"><div class="m"><b>${esc(o.name)}</b><small>還元率 ${esc(o.rate)}</small></div><span class="num">+${n(o.bonus)}<small>pt</small></span><span class="chip${o.st==='未申込'?'':' warn'}">${esc(o.st)}</span></div>`).join('')}</section></div>`};
+const mq=matchMedia('(min-width:1024px)');
+const pcSort=()=>[...D.pts.filter(p=>p.exp).sort((a,b)=>days(a.exp)-days(b.exp)),...D.pts.filter(p=>!p.exp)];
+const pcInfo=p=>{const d=days(p.exp);return{p,d,hot:d!==null&&d<=30}};
+const pcLg=(p,s)=>p.logo?`<img class="lg" src="${esc(p.logo)}" alt="" width="${s}" height="${s}" style="width:${s}px;height:${s}px">`:'';
+const pcSum=()=>({total:D.pts.reduce((s,p)=>s+yen(p),0),done:D.tasks.filter(t=>t.done).length,on:D.jobs.filter(j=>j.on).length,ng:D.jobs.filter(j=>j.on&&!j.ok).length,hot:D.pts.filter(p=>pcInfo(p).hot).length});
+const pcCard=p=>{const{d,hot}=pcInfo(p);return `<button class="cd${hot?' hot':d===null?' calm':''}" data-pt="${p.id}" aria-haspopup="dialog"><div class="nm"><p>${esc(p.name).split('／').map(s=>`<span>${s.replace(/^([A-Za-z]+)(?=[^\x00-\x7F])/,'$1</span><span>')}</span>`).join('／')}</p>${p.logo?`<img src="${esc(p.logo)}" alt="" width="30" height="30">`:''}</div><div class="num">${n(p.bal)}<small>${esc(p.unit)}</small></div><div class="yen">≒ ¥${n(yen(p))}</div><div class="ex">${hot?`<b>あと${d}日</b><span>${n(p.expAmt)}${esc(p.unit)}失効</span>`:d===null?'期限なし':`${md(p.exp)}まで`}<svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></div></button>`};
+function pcBar(){let b=$('#bar');
+ if(!mq.matches){if(b){document.body.insertBefore($('#nav'),$('#about'));b.remove()}return}
+ if(!b){b=document.createElement('div');b.id='bar';
+  b.innerHTML='<div class="bi"><img class="logo" src="img/lockup.png" alt="しげっち" width="114" height="34"><div class="tot"><p>合計（円換算）</p><div class="num"></div></div><div class="acts"><button class="help reload" data-reload aria-label="最新に更新"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M18.5 3.5v4h-4"/></svg></button><button class="help" data-about aria-label="このサービスについて">?</button></div></div>';
+  document.body.prepend(b);$('.bi',b).insertBefore($('#nav'),$('.tot',b))}
+ if(D)$('.tot .num',b).textContent='¥'+n(pcSum().total)}
+const _d=V.dash;V.dash=()=>mq.matches?pcDash():_d();
+const _go=go;go=(t,k)=>{_go(t,k);$('#main').dataset.t=t;pcBar()};
+mq.addEventListener('change',()=>{if(D)go(tab,1)});
+history.replaceState=((r)=>(a,b,u)=>r(a,b,location.pathname+u))(history.replaceState.bind(history)); // <base>があるので#だけ付ける
+document.addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(a){e.preventDefault();e.stopPropagation();go(a.dataset.go)}},true);
+</script></body></html>

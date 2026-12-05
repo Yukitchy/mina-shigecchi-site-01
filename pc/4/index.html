@@ -1,0 +1,55 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
+<base href="../../app/"><title>案4 表形式 | しげっち PC表示</title><meta name="theme-color" content="#F6F3EC"><link rel="icon" href="img/fav32.png">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..900&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css"><style>@media (min-width:1024px){
+#bar{display:block;position:sticky;top:0;z-index:9;background:#fff;border-bottom:2px solid var(--ink)}
+#bar .bi{display:flex;align-items:center;gap:28px;height:64px;margin:0 auto;padding:0 24px}
+#bar #nav{position:static;display:flex;grid-template-columns:none;gap:4px;max-width:none;margin:0;padding:0;border:0;border-radius:0;background:none}
+#bar #nav button{flex-direction:row;gap:8px;min-height:40px;padding:0 14px;font-size:14px;letter-spacing:0;border-radius:8px}
+#bar #nav svg{width:20px;height:20px}
+#bar .tot{margin-left:auto;text-align:right}#bar .tot p{margin:0;font-size:12px;font-weight:700}#bar .tot .num{font-size:22px;font-weight:900;color:var(--g);line-height:1.1}
+#bar .acts{display:flex;gap:8px;align-items:center}
+#main{max-width:1200px;margin:0 auto;padding:0 24px 56px}
+#main:not([data-t=dash]){display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:0 24px;align-content:start}
+#main:not([data-t=dash])>.ttl,#main:not([data-t=dash])>.lead{grid-column:1/-1}
+.lg{flex:none;border-radius:8px;box-shadow:0 0 0 1px rgba(42,29,17,.14);background:#fff}
+.tl{display:block;background:var(--ink);color:#fff;border-radius:12px;padding:14px 16px;text-decoration:none}.tl p{margin:0;font-size:12px;opacity:.8}.tl b{display:block;font:800 24px/1.3 Archivo,sans-serif}
+.tl .pg{height:6px;background:#4A3B2C;border-radius:3px;margin-top:6px}.tl .pg i{display:block;height:100%;background:var(--y);border-radius:3px}.tl .warn{color:var(--y);opacity:1}
+.pc4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.pc3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.cd{min-height:136px}.pcs .gh{margin-top:0}
+#bar .bi{max-width:1360px}#bar .tot{display:none}#bar .acts{margin-left:auto}
+#main{max-width:1360px}.tw{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:24px;margin-top:24px;align-items:start}
+.pn{background:#fff;border:2px solid var(--ink);border-radius:14px;overflow:hidden}
+.tb{width:100%;border-collapse:collapse;font-size:14px}.tb th{font-size:12px;font-weight:700;text-align:left;padding:10px 14px;background:var(--bg);border-bottom:2px solid var(--ink);white-space:nowrap}
+.tb td{padding:10px 14px;border-top:1px solid #E3DCCD;white-space:nowrap}.tb tbody tr:first-child td{border-top:0}.tb tbody tr{cursor:pointer}
+.tb .r{text-align:right}.tb td.r{font-family:Archivo,"Noto Sans JP",sans-serif;font-variant-numeric:tabular-nums;font-weight:800}.tb td.r small{font-size:12px;margin-left:2px;font-family:"Noto Sans JP"}
+.tb .lgc{width:48px;padding-right:0}.tb .rb{border:0;background:none;padding:0;font-size:14px;font-weight:700;text-align:left}
+.tb tr.hot td{background:var(--y);border-top-color:#E0B21E}.tb tr.hot+tr.hot td{border-top-color:#E0B21E}.tb tr.hot b{background:var(--ink);color:var(--y);padding:1px 7px;border-radius:4px}.tb td.d{font-weight:700}
+.tb tr.calm td:not(:first-child){opacity:.7}.tb tr:hover td{background:#EFEADD}.tb tr.hot:hover td{background:#F4C21B}
+.sd{display:grid;gap:12px}
+}</style></head><body>
+<main id="main"></main><nav id="nav" aria-label="メニュー"></nav><dialog id="about" aria-labelledby="ab-h"></dialog>
+<script src="app.js"></script><script>
+const pcDash=()=>{const s=pcSum();return `<div class="tw"><div class="pn"><table class="tb"><thead><tr><th></th><th>サービス</th><th class="r">残高</th><th class="r">円換算</th><th>期限</th><th class="r">あと</th><th class="r">失効量</th></tr></thead><tbody>${pcSort().map(p=>{const d=days(p.exp),hot=d!==null&&d<=30;
+return `<tr class="${hot?'hot':d===null?'calm':''}" data-pt="${p.id}"><td class="lgc">${pcLg(p,32)}</td><td><button class="rb" data-pt="${p.id}" aria-haspopup="dialog">${esc(p.name)}</button></td><td class="r">${n(p.bal)}<small>${esc(p.unit)}</small></td><td class="r">¥${n(yen(p))}</td><td>${d===null?'なし':md(p.exp)}</td><td class="r">${d===null?'—':hot?`<b>${d}日</b>`:d+'日'}</td><td class="r">${d===null?'—':n(p.expAmt)+'<small>'+esc(p.unit)+'</small>'}</td></tr>`}).join('')}</tbody></table></div>
+<aside class="sd"><div class="tl"><p>合計（円換算）</p><b class="num">¥${n(s.total)}</b><p>${D.pts.length}サービス・30日以内に失効 ${s.hot}件</p></div>
+<a class="tl" href="#harvest" data-go="harvest"><p>今日の収穫</p><b>${s.done}/${D.tasks.length}</b><div class="pg"><i style="width:${s.done/D.tasks.length*100}%"></i></div></a>
+<a class="tl" href="#harvest" data-go="harvest"><p>自動収穫</p><b>${s.on}本稼働</b><p class="warn">${s.ng?s.ng+'本が要確認':'すべて正常'}</p></a></aside></div>`};
+const mq=matchMedia('(min-width:1024px)');
+const pcSort=()=>[...D.pts.filter(p=>p.exp).sort((a,b)=>days(a.exp)-days(b.exp)),...D.pts.filter(p=>!p.exp)];
+const pcInfo=p=>{const d=days(p.exp);return{p,d,hot:d!==null&&d<=30}};
+const pcLg=(p,s)=>p.logo?`<img class="lg" src="${esc(p.logo)}" alt="" width="${s}" height="${s}" style="width:${s}px;height:${s}px">`:'';
+const pcSum=()=>({total:D.pts.reduce((s,p)=>s+yen(p),0),done:D.tasks.filter(t=>t.done).length,on:D.jobs.filter(j=>j.on).length,ng:D.jobs.filter(j=>j.on&&!j.ok).length,hot:D.pts.filter(p=>pcInfo(p).hot).length});
+const pcCard=p=>{const{d,hot}=pcInfo(p);return `<button class="cd${hot?' hot':d===null?' calm':''}" data-pt="${p.id}" aria-haspopup="dialog"><div class="nm"><p>${esc(p.name).split('／').map(s=>`<span>${s.replace(/^([A-Za-z]+)(?=[^\x00-\x7F])/,'$1</span><span>')}</span>`).join('／')}</p>${p.logo?`<img src="${esc(p.logo)}" alt="" width="30" height="30">`:''}</div><div class="num">${n(p.bal)}<small>${esc(p.unit)}</small></div><div class="yen">≒ ¥${n(yen(p))}</div><div class="ex">${hot?`<b>あと${d}日</b><span>${n(p.expAmt)}${esc(p.unit)}失効</span>`:d===null?'期限なし':`${md(p.exp)}まで`}<svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></div></button>`};
+function pcBar(){let b=$('#bar');
+ if(!mq.matches){if(b){document.body.insertBefore($('#nav'),$('#about'));b.remove()}return}
+ if(!b){b=document.createElement('div');b.id='bar';
+  b.innerHTML='<div class="bi"><img class="logo" src="img/lockup.png" alt="しげっち" width="114" height="34"><div class="tot"><p>合計（円換算）</p><div class="num"></div></div><div class="acts"><button class="help reload" data-reload aria-label="最新に更新"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M18.5 3.5v4h-4"/></svg></button><button class="help" data-about aria-label="このサービスについて">?</button></div></div>';
+  document.body.prepend(b);$('.bi',b).insertBefore($('#nav'),$('.tot',b))}
+ if(D)$('.tot .num',b).textContent='¥'+n(pcSum().total)}
+const _d=V.dash;V.dash=()=>mq.matches?pcDash():_d();
+const _go=go;go=(t,k)=>{_go(t,k);$('#main').dataset.t=t;pcBar()};
+mq.addEventListener('change',()=>{if(D)go(tab,1)});
+history.replaceState=((r)=>(a,b,u)=>r(a,b,location.pathname+u))(history.replaceState.bind(history)); // <base>があるので#だけ付ける
+document.addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(a){e.preventDefault();e.stopPropagation();go(a.dataset.go)}},true);
+</script></body></html>
