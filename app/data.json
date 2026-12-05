@@ -1,5 +1,5 @@
 {
- "_note": "サンプル値（ボード案4の値を引き継ぎ）。実データに差し替える時はこのファイルだけ直す。yen=1単位あたりの円（ANAマイルのみ1.5）。offers.st は 未申込/申込済み/条件達成待ち/付与済み。jobs.next=次回予定（オフはnull）",
+ "_note": "サンプル値（ボード案4の値を引き継ぎ）。実データに差し替える時はこのファイルだけ直す。yen=1単位あたりの円（ANAマイルのみ1.5）。offers.st は 未申込/申込済み/条件達成待ち/付与済み。jobs.next=次回予定（オフはnull）。pts[].use=[見出し,説明,公式URL]（実在確認済みのみ・上ほどすぐ使える）",
  "today": "2026-12-04",
  "pts": [
   {
@@ -12,7 +12,29 @@
    "exp": "2026-12-15",
    "expAmt": 1850,
    "expNote": "期間限定ポイント",
-   "logo": "img/svc-rakuten-20261204.png"
+   "logo": "img/svc-rakuten-20261204.png",
+   "use": [
+    [
+     "楽天ペイで街のお店に使う",
+     "期間限定ポイントも使える",
+     "https://pay.rakuten.co.jp/"
+    ],
+    [
+     "楽天ペイが使えるお店",
+     "ドラッグストア・コンビニをさがす",
+     "https://pay.rakuten.co.jp/shop/"
+    ],
+    [
+     "楽天ポイントの使い道一覧",
+     "楽天市場・楽天トラベルなど",
+     "https://point.rakuten.co.jp/use/"
+    ],
+    [
+     "期間限定ポイントとは",
+     "期限と使えるサービスの確認",
+     "https://point.rakuten.co.jp/guidance/terms/"
+    ]
+   ]
   },
   {
    "id": "ana",
@@ -24,7 +46,24 @@
    "exp": "2026-12-31",
    "expAmt": 2400,
    "expNote": "2023年12月積算分",
-   "logo": "img/svc-ana-20261204.png"
+   "logo": "img/svc-ana-20261204.png",
+   "use": [
+    [
+     "ANA SKYコインに交換",
+     "航空券・ツアーの支払いに使える",
+     "https://www.ana.co.jp/ja/jp/amc/redeem/anaskycoins/"
+    ],
+    [
+     "マイルの使い道まとめ",
+     "特典航空券・アップグレードなど",
+     "https://www.ana.co.jp/ja/jp/amc/tukau/"
+    ],
+    [
+     "提携ポイントに交換",
+     "ほかのポイントサービスへ移す",
+     "https://www.ana.co.jp/ja/jp/shoppingandlife/point/"
+    ]
+   ]
   },
   {
    "id": "mercari",
@@ -36,7 +75,29 @@
    "exp": "2026-12-10",
    "expAmt": 380,
    "expNote": "キャンペーン付与分",
-   "logo": "img/svc-mercari-20261204.png"
+   "logo": "img/svc-mercari-20261204.png",
+   "use": [
+    [
+     "メルカリで買い物に使う",
+     "購入画面の支払いでポイントを選ぶ",
+     "https://jp.mercari.com/"
+    ],
+    [
+     "お店でメルペイ払いに使う",
+     "コード払い・iDで街のお店でも使える",
+     "https://www.merpay.com/merpay/"
+    ],
+    [
+     "お店での支払い方法を変える",
+     "メルペイの支払い設定（ヘルプ）",
+     "https://help.jp.mercari.com/guide/articles/946/"
+    ],
+    [
+     "iDが使えるお店をさがす",
+     "コンビニ・ドラッグストアなど",
+     "https://id-credit.com/search/"
+    ]
+   ]
   },
   {
    "id": "waon",
@@ -48,7 +109,29 @@
    "exp": "2026-12-31",
    "expAmt": 1742,
    "expNote": "最終利用から1年",
-   "logo": "img/svc-waon-20261204.png"
+   "logo": "img/svc-waon-20261204.png",
+   "use": [
+    [
+     "ポイントから電子マネーにチャージ",
+     "チャージして使えば期限も延びる",
+     "https://www.aeon.co.jp/waon/point/use/"
+    ],
+    [
+     "WAONが使えるお店",
+     "イオン・ミニストップなど",
+     "https://www.aeon.co.jp/waon/shop/"
+    ],
+    [
+     "WAON POINTの使い方",
+     "イオンカード会員向けFAQ",
+     "https://faq.aeon.co.jp/faq/show/562"
+    ],
+    [
+     "ポイントの有効期限",
+     "期限の決まり方を確認",
+     "https://www.aeon.co.jp/waon/point/expiration_date/"
+    ]
+   ]
   },
   {
    "id": "recruit",
@@ -60,7 +143,19 @@
    "exp": "2027-05-18",
    "expAmt": 4120,
    "expNote": "最終獲得から1年",
-   "logo": "img/svc-recruit-20261204.png"
+   "logo": "img/svc-recruit-20261204.png",
+   "use": [
+    [
+     "Amazonで使う",
+     "Amazon.co.jpの支払いに充てる",
+     "https://point.recruit.co.jp/recruitid/doc/announcement/amazon/"
+    ],
+    [
+     "Ponta・dポイントに交換",
+     "交換先と交換レート",
+     "https://point.recruit.co.jp/recruitid/doc/point_partners/"
+    ]
+   ]
   },
   {
    "id": "jre",
@@ -72,7 +167,29 @@
    "exp": "2027-06-30",
    "expAmt": 3210,
    "expNote": "最終獲得から2年",
-   "logo": "img/svc-jre-20261204.png"
+   "logo": "img/svc-jre-20261204.png",
+   "use": [
+    [
+     "Suicaにチャージ",
+     "1ポイントから電車・買い物に",
+     "https://www.jrepoint.jp/point/spend/suica-charge/"
+    ],
+    [
+     "Suicaグリーン券に交換",
+     "普通列車のグリーン車に",
+     "https://www.jrepoint.jp/point/spend/suica-green/"
+    ],
+    [
+     "ポイントの使い道一覧",
+     "JRE POINTの使い方",
+     "https://www.jrepoint.jp/point/spend/"
+    ],
+    [
+     "商品に交換",
+     "交換商品一覧",
+     "https://www.jrepoint.jp/item/list/"
+    ]
+   ]
   },
   {
    "id": "yuyu",
@@ -84,7 +201,19 @@
    "exp": "2027-03-31",
    "expAmt": 120,
    "expNote": "年度末失効分",
-   "logo": "img/svc-yuyu-20261204.png"
+   "logo": "img/svc-yuyu-20261204.png",
+   "use": [
+    [
+     "郵便局の商品と交換",
+     "ゆうゆうポイントサイトの商品一覧",
+     "https://site.jppt.pf.japanpost.jp/product/list"
+    ],
+    [
+     "有効期限の変更のお知らせ",
+     "2026年11月9日 公式PDF",
+     "https://lp.jppt.pf.japanpost.jp/info/202611-01.pdf"
+    ]
+   ]
   },
   {
    "id": "paypaybank",
@@ -96,7 +225,19 @@
    "exp": null,
    "expAmt": 0,
    "expNote": "口座開設特典（現金）",
-   "logo": "img/svc-paypaybank-20261204.png"
+   "logo": "img/svc-paypaybank-20261204.png",
+   "use": [
+    [
+     "PayPay残高連携",
+     "口座のお金をPayPayで使う",
+     "https://www.paypay-bank.co.jp/paypay/useful/balance-coopreration.html"
+    ],
+    [
+     "入出金・ATM",
+     "引き出し方と手数料",
+     "https://www.paypay-bank.co.jp/atm/index.html"
+    ]
+   ]
   }
  ],
  "tasks": [

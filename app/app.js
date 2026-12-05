@@ -15,7 +15,7 @@ dash(){const soon=D.pts.filter(p=>p.exp).sort((a,b)=>days(a.exp)-days(b.exp)),do
  return `<header class="hd"><img class="logo" src="img/lockup.png" alt="しげっち" width="114" height="34"><div class="tot"><p>合計（円換算）</p><div class="num">¥${n(D.pts.reduce((s,p)=>s+yen(p),0))}</div></div><button class="help reload" data-reload aria-label="最新に更新"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M18.5 3.5v4h-4"/></svg></button><button class="help" data-about aria-label="このサービスについて">?</button></header>
 <div class="st2"><a href="#harvest"><p>今日の収穫</p><b>${done}/${D.tasks.length}</b><div class="pg"><i style="width:${done/D.tasks.length*100}%"></i></div></a><a href="#harvest"><p>自動収穫</p><b>${on}本稼働</b><p class="warn">${ng?ng+'本が要確認':'すべて正常'}</p></a></div>
 <div class="gh">${D.pts.length}サービス<span>期限が近い順</span></div>
-<div class="grid">${[...soon,...D.pts.filter(p=>!p.exp)].map(p=>{const d=days(p.exp),hot=d!==null&&d<=30;return `<div class="cd${hot?' hot':d===null?' calm':''}"><div class="nm"><p>${esc(p.name).split('／').map(s=>`<span>${s.replace(/^([A-Za-z]+)(?=[^\x00-\x7F])/,'$1</span><span>')}</span>`).join('／')}</p>${p.logo?`<img src="${esc(p.logo)}" alt="" width="30" height="30">`:''}</div><div class="num">${n(p.bal)}<small>${esc(p.unit)}</small></div><div class="yen">≒ ¥${n(yen(p))}</div><div class="ex">${hot?`<b>あと${d}日</b><span>${n(p.expAmt)}${esc(p.unit)}失効</span>`:d===null?'期限なし':`${md(p.exp)}まで`}</div></div>`}).join('')}</div>`},
+<div class="grid">${[...soon,...D.pts.filter(p=>!p.exp)].map(p=>{const d=days(p.exp),hot=d!==null&&d<=30;return `<button class="cd${hot?' hot':d===null?' calm':''}" data-pt="${p.id}" aria-haspopup="dialog"><div class="nm"><p>${esc(p.name).split('／').map(s=>`<span>${s.replace(/^([A-Za-z]+)(?=[^\x00-\x7F])/,'$1</span><span>')}</span>`).join('／')}</p>${p.logo?`<img src="${esc(p.logo)}" alt="" width="30" height="30">`:''}</div><div class="num">${n(p.bal)}<small>${esc(p.unit)}</small></div><div class="yen">≒ ¥${n(yen(p))}</div><div class="ex">${hot?`<b>あと${d}日</b><span>${n(p.expAmt)}${esc(p.unit)}失効</span>`:d===null?'期限なし':`${md(p.exp)}まで`}<svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></div></button>`}).join('')}</div>`},
 harvest:()=>`<h2 class="ttl">収穫</h2><p class="lead">自動で回すジョブ ${D.jobs.filter(j=>j.on).length}/${D.jobs.length}本が稼働中</p>
 <section class="sec"><h3>自動化ジョブ</h3>${D.jobs.map((j,i)=>`<div class="row job${j.ok?'':' ng'}${j.on?'':' off'}"><div class="m"><b>${esc(j.name)}</b><small>${esc(j.at)}・前回 ${esc(j.last)}・<span class="st">${esc(j.got)}</span></small><small>次回 ${j.on?esc(j.next||'—'):'お休み中'}</small></div><label class="tog"><input type="checkbox" data-job="${i}" ${j.on?'checked':''} aria-label="${esc(j.name)}"><i></i></label></div>`).join('')}</section>
 <section class="sec"><h3>実行ログ</h3>${D.log.map(l=>`<div class="row log${l.ok?'':' ng'}"><time>${esc(l.t)}</time><span class="m">${esc(l.w)}</span><b class="st">${esc(l.r)}</b></div>`).join('')}</section>`,
@@ -41,12 +41,22 @@ function about(){const d=$('#about');
 <button class="close" data-close>閉じる</button></div>`;
  d.showModal();d.scrollTop=0}
 
+function sheet(id){const p=P(id),d=days(p.exp),hot=d!==null&&d<=30,f=D.fill.find(x=>x.p===id),dl=$('#about');
+ dl.innerHTML=`<div class="in pt"><div class="top">${p.logo?`<img src="${esc(p.logo)}" alt="" width="44" height="44">`:''}<h2 id="ab-h">${esc(p.name)}</h2></div>
+<div class="bal"><div class="num">${n(p.bal)}<small>${esc(p.unit)}</small></div><span>≒ ¥${n(yen(p))}</span></div>
+<p class="exl${hot?' hot':''}">${d===null?esc(p.expNote):`${md(p.exp)}まで${hot?`<b>あと${d}日</b>`:''}・${n(p.expAmt)}${esc(p.unit)}失効（${esc(p.expNote)}）`}</p>
+${f?`<p class="rule"><b>おすすめ</b>${esc(f.how)}</p>`:''}
+<h3>期限内に使う（公式ページ）</h3><div class="use">${(p.use||[]).map(([t,s,u],i)=>`<a href="${esc(u)}" target="_blank" rel="noopener"><span class="m"><b>${esc(t)}${hot&&!i?'<em>すぐ使える</em>':''}</b><small>${esc(s)}</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>`).join('')}</div>
+<button class="close" data-close>閉じる</button></div>`;
+ dl.showModal();dl.scrollTop=0}
+
 $('#nav').innerHTML=TABS.map(([k,l])=>`<button data-t="${k}"><svg viewBox="0 0 24 24" aria-hidden="true">${I[k]}</svg><span>${l}</span></button>`).join('');
 $('#nav').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.t)};
 const reload=()=>{document.body.classList.add('rl');Promise.all(['./','app.js','app.css','data.json'].map(u=>fetch(u,{cache:'reload'}).catch(()=>0))).finally(()=>location.replace(location.pathname+'?r='+Date.now()+location.hash))}; // キャッシュを取り直してから読み込み直す
 document.addEventListener('click',e=>{const g=k=>e.target.closest(`[data-${k}]`);let x;
  if(g('reload'))return reload();
  if(g('about'))return about();
+ if(x=g('pt'))return sheet(x.dataset.pt);
  if(g('close')||e.target===$('#about'))return $('#about').close();
  if(x=g('apply')){D.offers[x.dataset.apply].st='申込済み';go('apply',1)}}); // ponytail: 申込状態は画面内だけ。保存先ができたらそこへ書く
 document.addEventListener('change',e=>{const x=e.target;
