@@ -19,3 +19,6 @@
 | メルペイ／メルカリポイント | 公式アプリ「メルカリ」アイコン | App Store id667861049（Mercari） |
 | リクルートポイント | 公式サイトのポイントマーク（透過）を白タイルに載せた | point.recruit.co.jp/img/icon/r_point_fabicon.ico |
 | PayPay銀行 | 公式アプリ「PayPay銀行」アイコン | App Store id935061691（PayPay銀行） |
+
+## カード配置5案（2026-12-05・≒円換算なし・選定待ち）
+https://yukitchy.github.io/mina-shigecchi-site-01/cards/ ・ 生成 `python3 tools/cards.py`（各案は app/ を `<base>` で読みカード部分だけ差し替え）・実測撮影 `node tools/cards-check.js`（:8795配信中）→ もう一度 cards.py で高さ表を入れる

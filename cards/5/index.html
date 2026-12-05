@@ -1,0 +1,24 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
+<base href="../../app/"><title>案5 3列コンパクト | しげっち カード配置</title><meta name="theme-color" content="#F6F3EC"><link rel="icon" href="img/fav32.png">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..900&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css"><style>
+.lg{flex:none;border-radius:7px;box-shadow:0 0 0 1px rgba(42,29,17,.14);background:#fff}.c.hot{background:var(--y)}
+.g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.c{background:#fff;border:2px solid var(--ink);border-radius:10px;padding:7px 7px 8px}
+.c .t{display:flex;align-items:center;gap:4px;font-size:12px;font-weight:700;line-height:1.2}.c .t span{min-width:0}
+.c .num{font-size:17px;font-weight:900;line-height:1.15;margin-top:5px}.c .num small{display:inline-block;font-size:12px;margin-left:1px}
+.c .x{font-size:12px;font-weight:700;line-height:1.35;margin-top:3px}.c.hot .x b{display:inline-block;background:var(--ink);color:var(--y);padding:0 5px;border-radius:4px}.c .x span{display:block}.c:not(.hot) .x{opacity:.6}</style></head><body>
+<main id="main"></main><nav id="nav" aria-label="メニュー"></nav><dialog id="about" aria-labelledby="ab-h"></dialog>
+<script src="app.js"></script><script>
+V.dash=()=>{const soon=D.pts.filter(p=>p.exp).sort((a,b)=>days(a.exp)-days(b.exp)),done=D.tasks.filter(t=>t.done).length,on=D.jobs.filter(j=>j.on).length,ng=D.jobs.filter(j=>j.on&&!j.ok).length;
+ return `<header class="hd"><img class="logo" src="img/lockup.png" alt="しげっち" width="114" height="34"><div class="tot"><p>合計（円換算）</p><div class="num">¥${n(D.pts.reduce((s,p)=>s+yen(p),0))}</div></div><button class="help" data-about aria-label="このサービスについて">?</button></header>
+<div class="st2"><a href="#harvest" data-go="harvest"><p>今日の収穫</p><b>${done}/${D.tasks.length}</b><div class="pg"><i style="width:${done/D.tasks.length*100}%"></i></div></a><a href="#harvest" data-go="harvest"><p>自動収穫</p><b>${on}本稼働</b><p class="warn">${ng?ng+'本が要確認':'すべて正常'}</p></a></div>
+<div class="gh">${D.pts.length}サービス<span>期限が近い順</span></div>
+<div class="g">${[...soon,...D.pts.filter(p=>!p.exp)].map(p=>{const d=days(p.exp),hot=d!==null&&d<=30,nm=esc(p.name),
+  lg=s=>p.logo?`<img class="lg" src="${esc(p.logo)}" alt="" width="${s}" height="${s}" style="width:${s}px;height:${s}px">`:'',
+  bal=`<div class="num">${n(p.bal)}<small>${esc(p.unit)}</small></div>`,
+  x=hot?`<b>あと${d}日</b>${n(p.expAmt)}${esc(p.unit)}失効`:d===null?'期限なし':`${md(p.exp)}まで`;
+  return `<div class="c${hot?' hot':d===null?' calm':''}">${`<div class="t">${lg(20)}<span>${esc(p.short)}</span></div>${bal}<div class="x">${hot?`<b>あと${d}日</b><span>${n(p.expAmt)}${esc(p.unit)}失効</span>`:x}</div>`}</div>`}).join('')}</div>`};
+history.replaceState=((r)=>(a,b,u)=>r(a,b,location.pathname+u))(history.replaceState.bind(history));
+document.addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(a){e.preventDefault();e.stopPropagation();go(a.dataset.go)}},true);
+</script></body></html>
