@@ -12,7 +12,7 @@ const md=s=>{const[,m,d]=s.split('-');return +m+'/'+ +d};
 
 const V={
 dash(){const soon=D.pts.filter(p=>p.exp).sort((a,b)=>days(a.exp)-days(b.exp)),done=D.tasks.filter(t=>t.done).length,on=D.jobs.filter(j=>j.on).length,ng=D.jobs.filter(j=>j.on&&!j.ok).length;
- return `<header class="hd"><img class="logo" src="img/lockup.png" alt="しげっち" width="114" height="34"><div class="tot"><p>合計（円換算）</p><div class="num">¥${n(D.pts.reduce((s,p)=>s+yen(p),0))}</div></div><button class="help" data-about aria-label="このサービスについて">?</button></header>
+ return `<header class="hd"><img class="logo" src="img/lockup.png" alt="しげっち" width="114" height="34"><div class="tot"><p>合計（円換算）</p><div class="num">¥${n(D.pts.reduce((s,p)=>s+yen(p),0))}</div></div><button class="help reload" data-reload aria-label="最新に更新"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M18.5 3.5v4h-4"/></svg></button><button class="help" data-about aria-label="このサービスについて">?</button></header>
 <div class="st2"><a href="#harvest"><p>今日の収穫</p><b>${done}/${D.tasks.length}</b><div class="pg"><i style="width:${done/D.tasks.length*100}%"></i></div></a><a href="#harvest"><p>自動収穫</p><b>${on}本稼働</b><p class="warn">${ng?ng+'本が要確認':'すべて正常'}</p></a></div>
 <div class="gh">${D.pts.length}サービス<span>期限が近い順</span></div>
 <div class="grid">${[...soon,...D.pts.filter(p=>!p.exp)].map(p=>{const d=days(p.exp),hot=d!==null&&d<=30;return `<div class="cd${hot?' hot':d===null?' calm':''}"><div class="nm"><p>${esc(p.name).split('／').map(s=>`<span>${s.replace(/^([A-Za-z]+)(?=[^\x00-\x7F])/,'$1</span><span>')}</span>`).join('／')}</p>${p.logo?`<img src="${esc(p.logo)}" alt="" width="30" height="30">`:''}</div><div class="num">${n(p.bal)}<small>${esc(p.unit)}</small></div><div class="yen">≒ ¥${n(yen(p))}</div><div class="ex">${hot?`<b>あと${d}日</b><span>${n(p.expAmt)}${esc(p.unit)}失効</span>`:d===null?'期限なし':`${md(p.exp)}まで`}</div></div>`}).join('')}</div>`},
@@ -43,7 +43,9 @@ function about(){const d=$('#about');
 
 $('#nav').innerHTML=TABS.map(([k,l])=>`<button data-t="${k}"><svg viewBox="0 0 24 24" aria-hidden="true">${I[k]}</svg><span>${l}</span></button>`).join('');
 $('#nav').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.t)};
+const reload=()=>{document.body.classList.add('rl');Promise.all(['./','app.js','app.css','data.json'].map(u=>fetch(u,{cache:'reload'}).catch(()=>0))).finally(()=>location.replace(location.pathname+'?r='+Date.now()+location.hash))}; // キャッシュを取り直してから読み込み直す
 document.addEventListener('click',e=>{const g=k=>e.target.closest(`[data-${k}]`);let x;
+ if(g('reload'))return reload();
  if(g('about'))return about();
  if(g('close')||e.target===$('#about'))return $('#about').close();
  if(x=g('apply')){D.offers[x.dataset.apply].st='申込済み';go('apply',1)}}); // ponytail: 申込状態は画面内だけ。保存先ができたらそこへ書く
