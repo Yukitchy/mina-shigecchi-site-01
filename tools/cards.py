@@ -79,7 +79,7 @@ for n, t, d, css, card in A:
 M = json.load(open('shots/cards/m.json')) if os.path.exists('shots/cards/m.json') else {}
 def h(k):
     m = M.get(str(k)); return f'<p class="ms">カード1枚 <b>{m["card"]}px</b>・8件ぶん <b>{m["grid"]}px</b></p>' if m else ''
-cols = [(0, '現行（本番）', '比較用。≒円換算の行があり、カードは高さ128px固定。', '../app/')] + [(n, t, d, f'{n}/') for n, t, d, _, _ in A]
+cols = [(0, '現行（本番）', '比較用。≒円換算の行がある今の形。', '../app/')] + [(n, t, d, f'{n}/') for n, t, d, _, _ in A]
 B = ''.join(f'''<section{' class="now"' if k == 0 else ''}><div class="cap"><div class="h"><b>{k if k else '今'}</b><h2>{E(t)}</h2></div><p>{E(d)}</p>{h(k)}</div>
 <iframe src="{src}" title="{E(t)}" loading="lazy"></iframe><a class="op" href="{src}" target="_blank" rel="noopener">{'現行を開く' if k == 0 else f'案{k}を単独で開く'} →</a></section>''' for k, t, d, src in cols)
 open('cards/index.html', 'w').write(f'''<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
