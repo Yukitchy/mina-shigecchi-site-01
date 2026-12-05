@@ -52,7 +52,7 @@ ${f?`<p class="rule"><b>おすすめ</b>${esc(f.how)}</p>`:''}
 
 $('#nav').innerHTML=TABS.map(([k,l])=>`<button data-t="${k}"><svg viewBox="0 0 24 24" aria-hidden="true">${I[k]}</svg><span>${l}</span></button>`).join('');
 $('#nav').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.t)};
-const reload=()=>{document.body.classList.add('rl');Promise.all(['./','app.js','app.css','data.json'].map(u=>fetch(u,{cache:'reload'}).catch(()=>0))).finally(()=>location.replace(location.pathname+'?r='+Date.now()+location.hash))}; // キャッシュを取り直してから読み込み直す
+const reload=()=>{document.body.classList.add('rl');Promise.all(['./','app.js','app.css','pc.js','pc.css','data.json'].map(u=>fetch(u,{cache:'reload'}).catch(()=>0))).finally(()=>location.replace(location.pathname+'?r='+Date.now()+location.hash))}; // キャッシュを取り直してから読み込み直す
 document.addEventListener('click',e=>{const g=k=>e.target.closest(`[data-${k}]`);let x;
  if(g('reload'))return reload();
  if(g('about'))return about();
