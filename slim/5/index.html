@@ -1,0 +1,28 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
+<base href="../../app/"><title>案5 残高を1行目に | しげっち カード縦幅</title><meta name="theme-color" content="#F6F3EC"><link rel="icon" href="img/fav32.png">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..900&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css"><style>
+.g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.c{position:relative;display:flex;flex-direction:column;width:100%;text-align:left;background:#fff;border:2px solid var(--ink);border-radius:14px;padding:10px 10px 11px;-webkit-tap-highlight-color:transparent}.c:active{transform:translateY(1px)}
+.lg{flex:none;border-radius:7px;box-shadow:0 0 0 1px rgba(42,29,17,.14);background:#fff}.c.hot{background:var(--y)}
+.c .ex{margin-top:auto;padding-top:6px;padding-right:13px;display:flex;flex-wrap:wrap;align-items:center;gap:2px 4px;letter-spacing:-.01em;font-size:12px;font-weight:700;line-height:1.4}.c .ex span{white-space:nowrap}
+.c.hot .ex b{background:var(--ink);color:var(--y);padding:1px 4px;border-radius:4px}.c.calm .ex{opacity:.6}
+.c .go{position:absolute;right:6px;bottom:13px;width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;opacity:.45}
+.c .top{display:flex;align-items:center;justify-content:space-between;gap:6px}.c .num{font-size:22px;font-weight:900;line-height:1.15;white-space:nowrap}.c .num small{font-size:12px;margin-left:2px}
+.c .nm{margin:3px 0 0;font-size:12px;font-weight:700;line-height:1.35}.c .yen{font-weight:400;opacity:.7;white-space:nowrap}
+@media(max-width:374px){.c .num{font-size:18px}.c .top{gap:4px}}</style></head><body>
+<main id="main"></main><nav id="nav" aria-label="メニュー"></nav><dialog id="about" aria-labelledby="ab-h"></dialog>
+<script src="app.js"></script><script>
+V.dash=()=>{const soon=D.pts.filter(p=>p.exp).sort((a,b)=>days(a.exp)-days(b.exp)),done=D.tasks.filter(t=>t.done).length,on=D.jobs.filter(j=>j.on).length,ng=D.jobs.filter(j=>j.on&&!j.ok).length;
+ return `<header class="hd"><img class="logo" src="img/lockup.png" alt="しげっち" width="114" height="34"><div class="tot"><p>合計（円換算）</p><div class="num">¥${n(D.pts.reduce((s,p)=>s+yen(p),0))}</div></div><button class="help reload" data-reload aria-label="最新に更新"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M18.5 3.5v4h-4"/></svg></button><button class="help" data-about aria-label="このサービスについて">?</button></header>
+<div class="st2"><a href="#harvest" data-go="harvest"><p>今日の収穫</p><b>${done}/${D.tasks.length}</b><div class="pg"><i style="width:${done/D.tasks.length*100}%"></i></div></a><a href="#harvest" data-go="harvest"><p>自動収穫</p><b>${on}本稼働</b><p class="warn">${ng?ng+'本が要確認':'すべて正常'}</p></a></div>
+<div class="gh">${D.pts.length}サービス<span>期限が近い順</span></div>
+<div class="g">${[...soon,...D.pts.filter(p=>!p.exp)].map(p=>{const d=days(p.exp),hot=d!==null&&d<=30,
+  lg=s=>p.logo?`<img class="lg" src="${esc(p.logo)}" alt="" width="${s}" height="${s}" style="width:${s}px;height:${s}px">`:'',
+  bal=`<div class="num">${n(p.bal)}<small>${esc(p.unit)}</small></div>`,
+  nm=esc(p.name).split('／').map(s=>`<span style="display:inline-block;max-width:100%">${s.replace(/^([A-Za-z]+)(?=[^\x00-\x7F])/,'$1</span><span style="display:inline-block;max-width:100%">')}</span>`).join('／'),
+  ex=`<div class="ex">${hot?`<b>あと${d}日</b><span>${n(p.expAmt)}${esc(p.unit)}失効</span>`:`<span>${d===null?'期限なし':md(p.exp)+'まで'}</span>`}</div>`;
+  return `<button class="c${hot?' hot':d===null?' calm':''}" data-pt="${p.id}" aria-haspopup="dialog">${`<div class="top">${bal}${lg(24)}</div><p class="nm">${nm} <span class="yen">≒ ¥${n(yen(p))}</span></p>${ex}`}<svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>`}).join('')}</div>`};
+history.replaceState=((r)=>(a,b,u)=>r(a,b,location.pathname+u))(history.replaceState.bind(history));
+document.addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(a){e.preventDefault();e.stopPropagation();go(a.dataset.go)}},true);
+</script></body></html>
