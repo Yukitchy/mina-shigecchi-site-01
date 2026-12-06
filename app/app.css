@@ -62,3 +62,15 @@ button.cd{position:relative;width:100%;text-align:left;-webkit-tap-highlight-col
 #about .use em{font-style:normal;font-size:12px;background:var(--y);border-radius:6px;padding:0 7px}
 #about .use svg{flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #about .use a:first-child:has(em){background:#FFF8D6}
+/* カード縦幅 案4（slim/4）スマホ用 .g/.c。PCは pc.js の .cd のまま */
+.g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.c{position:relative;display:flex;flex-direction:column;width:100%;text-align:left;background:#fff;border:2px solid var(--ink);border-radius:14px;padding:10px 10px 11px;-webkit-tap-highlight-color:transparent}.c:active{transform:translateY(1px)}
+.c .lg{flex:none;border-radius:7px;box-shadow:0 0 0 1px rgba(42,29,17,.14);background:#fff}.c.hot{background:var(--y)}
+.c .ex{margin-top:auto;padding-top:6px;padding-right:13px;display:flex;flex-wrap:wrap;align-items:center;gap:2px 4px;letter-spacing:-.01em;font-size:12px;font-weight:700;line-height:1.4}.c .ex span{white-space:nowrap}
+.c.hot .ex b{background:var(--ink);color:var(--y);padding:1px 4px;border-radius:4px}.c.calm .ex{opacity:.6}
+.c .go{position:absolute;right:6px;bottom:13px;width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;opacity:.45}
+.c{padding:0 10px 10px;overflow:hidden}.c .bd{display:flex;flex-wrap:wrap;column-gap:6px;margin:0 -10px 7px;padding:4px 10px;font-size:12px;font-weight:700;line-height:1.4;border-bottom:2px solid var(--ink)}
+.c.hot .bd{background:var(--ink);color:var(--y)}.c:not(.hot) .bd{color:#8A8070}.c .bd span{white-space:nowrap}
+.c .nm{font-size:13px;font-weight:700;line-height:1.3;display:flex;gap:6px;align-items:flex-start;justify-content:space-between}.c .nm p{margin:0;min-width:0}
+.c .nr{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:6px;margin-top:4px}.c .num{font-size:22px;font-weight:900;line-height:1.15}.c .num small{font-size:12px;margin-left:2px}.c .yen{font-size:12px;opacity:.7;white-space:nowrap;padding-right:16px}
+.c .go{bottom:12px}
